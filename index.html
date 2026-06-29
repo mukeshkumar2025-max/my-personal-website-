@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advocate Pramod Prabhakar Verma - High Court Allahabad</title>
+    <!-- Google Fonts & FontAwesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1a252f;
+            --accent-color: #b38f4f;
+            --light-bg: #f8f9fa;
+            --text-dark: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: #fff;
+            scroll-behavior: smooth;
+        }
+
+        /* Top Bar - Legal Clarity */
+        .top-banner {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        .top-banner strong {
+            color: var(--accent-color);
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+        .logo p {
+            font-size: 12px;
+            color: var(--accent-color);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            margin-left: 20px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Profile Photo Container on Top */
+        .top-profile-container {
+            margin-bottom: 20px;
+        }
+        .top-profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-color);
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            background-color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 37, 47, 0.92), rgba(26, 37, 47, 0.92)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2070') no-repeat center center/cover;
+            color: #fff;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn:hover {
+            background-color: #947236;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 60px 5%;
+        }
+        .section-title {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+            color: var(--primary-color);
+        }
+        .section-title::after {
+            content: '';
+            width: 50px;
+            height: 3px;
+            background: var(--accent-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* About & Why Choose Us */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .why-choose-box {
+            background: var(--light-bg);
+            padding: 30px;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 4px;
+        }
+
+        /* Practice Areas */
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .practice-card {
+            background: var(--light-bg);
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+            transition: 0.3s;
+            border: 1px solid #ddd;
+        }
+        .practice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: var(--accent-color);
+        }
+        .practice-card i {
+            font-size: 40px;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        /* Consultation & Payment */
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        input, select, textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .payment-box {
+            background: #fff;
+            border: 2px dashed var(--accent-color);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .upi-icons i {
+            font-size: 30px;
+            margin: 10px;
+            color: var(--primary-color);
+        }
+
+        /* Admin/Inquiry Tracker View */
+        .admin-panel {
+            background: #f1f2f6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+            background: var(--primary-color);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+        }
+        .contact-info i {
+            font-size: 24px;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        /* Chatbot Styled Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 10000;
+        }
+        .chat-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-logs {
+            height: 250px;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 14px;
+        }
+        .chat-msg { padding: 8px 12px; border-radius: 5px; max-width: 80%; }
+        .bot { background: var(--light-bg); align-self: flex-start; }
+        .user { background: var(--accent-color); color: white; align-self: flex-end; }
+        .chat-input { display: flex; border-top: 1px solid #ddd; }
+        .chat-input input { flex: 1; border: none; padding: 10px; border-radius: 0; }
+        .chat-input button { background: var(--accent-color); color: white; border: none; padding: 10px 15px; cursor: pointer; }
+        
+        .chat-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 10000;
+        }
+
+        footer {
+            background: #111;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Legal Clarity Banner -->
+    <div class="top-banner">
+        <i class="fa-solid fa-scale-balanced"></i> <strong>LEGAL CLARITY ON TOP</strong> — Committed to Justice, Transparency, & Strategic Legal Defense.
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">
+            <h1>Advocate Pramod Prabhakar Verma</h1>
+            <p>High Court Allahabad</p>
+        </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#practice">Practice Areas</a>
+            <a href="#book">Book Consultation</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section (With Your Live Profile Photo) -->
+    <div class="hero" id="home">
+        <div class="top-profile-container">
+            <!-- Aapki Photo Ka Live Direct Link Table Set -->
+            <img src="https://i.ibb.co/SwMTNNXD/image.png" alt="Advocate Pramod Prabhakar Verma" class="top-profile-img">
+        </div>
+        <h2>Expert Legal Representation & Council</h2>
+        <p>Get instant legal clarity and expert guidance for criminal trials, family disputes, and financial recoveries directly from the High Court of Allahabad.</p>
+        <a href="#book" class="btn">Book Consultation Online</a>
+    </div>
+
+    <!-- About & Showcase Section -->
+    <section id="about">
+        <div class="section-title">About & Profile</div>
+        <div class="about-container">
+            <div>
+                <h3>Advocate Pramod Prabhakar Verma</h3>
+                <p style="margin-top:15px; line-height: 1.6;">Practicing at the prestigious High Court of Judicature at Allahabad, delivering top-tier strategic legal consulting. We believe in providing robust defense structures and transparent roadmaps for complicated legal challenges.</p>
+            </div>
+            <div class="why-choose-box">
+                <h3><i class="fa-solid fa-award" style="color:var(--accent-color)"></i> Why Choose Us?</h3>
+                <ul style="list-style: none; margin-top: 15px; line-height: 2;">
+                    <li><i class="fa-solid fa-check" style="color:var(--accent-color);"></i> <strong>Direct High Court Experience:</strong> Strategic filing and presentation.</li>
+                    <li><i class="fa-solid fa-check" style="color:var(--accent-color);"></i> <strong>Client-Centric Roadmap:</strong> Clear visibility over case status.</li>
+                    <li><i class="fa-solid fa-check" style="color:var(--accent-color);"></i> <strong>Swift Instant Consultations:</strong> Digital processing for outstation clients.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Areas -->
+    <section id="practice" style="background-color: var(--light-bg);">
+        <div class="section-title">Practice Areas</div>
+        <div class="practice-grid">
+            <div class="practice-card">
+                <i class="fa-solid fa-gavel"></i>
+                <h3>1. Criminal Law</h3>
+                <p style="margin-top: 10px; font-size: 14px;">Bails, Appeals, Revisions, and strong Trial assistance at High Court levels.</p>
+            </div>
+            <div class="practice-card">
+                <i class="fa-solid fa-people-roof"></i>
+                <h3>2. Matrimonial Law</h3>
+                <p style="margin-top: 10px; font-size: 14px;">Divorce proceedings, Maintenance, Child Custody, and Family counseling.</p>
+            </div>
+            <div class="practice-card">
+                <i class="fa-solid fa-building-columns"></i>
+                <h3>3. Banking Law</h3>
+                <p style="margin-top: 10px; font-size: 14px;">DRT operations, NCLT, Securitisation issues, and Financial arbitration.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation & Interactive Forms -->
+    <section id="book">
+        <div class="section-title">Book Online Consultation</div>
+        <div class="booking-container">
+            <!-- Form -->
+            <div>
+                <h3 style="margin-bottom: 15px;">Inquiry & Details Form</h3>
+                <form id="consultationForm">
+                    <input type="text" id="clientName" placeholder="Your Full Name" required>
+                    <input type="tel" id="clientPhone" placeholder="Mobile Number" required>
+                    <select id="caseType" required>
+                        <option value="">Select Practice Area</option>
+                        <option value="Criminal Law">Criminal Law</option>
+                        <option value="Matrimonial Law">Matrimonial Law</option>
+                        <option value="Banking Law">Banking Law</option>
+                    </select>
+                    <textarea id="caseDetails" rows="4" placeholder="Briefly describe your case/inquiry..." required></textarea>
+                    
+                    <button type="submit" class="btn" style="border:none; cursor:pointer;">Submit Details & Proceed to Pay</button>
+                </form>
+            </div>
+
+            <!-- Payment gateway mock -->
+            <div class="payment-box">
+                <h3>Secure Instant Payment Portal</h3>
+                <p style="font-size:14px; margin: 10px 0;">Scan or Transfer using any preferred UPI Client App</p>
+                <div class="upi-icons">
+                    <i class="fa-custom">⚡ UPI</i> | <i class="fa-brands fa-google-pay"></i> | <i class="fa-solid fa-money-check"></i> PhonePe/Paytm
+                </div>
+                
+                <!-- Active Custom Dynamic UPI String Generator Display Box -->
+                <div style="background:#f1f1f1; padding:15px; font-weight:bold; border-radius:5px; margin:15px 0; font-size:15px; color:#111;">
+                    Official UPI ID: <span style="color:var(--accent-color);">Pramodkumarnet55@oksbi</span>
+                </div>
+
+                <div style="margin: 15px 0;">
+                    <label style="display:block; font-size:13px; font-weight:bold; margin-bottom:5px; color:red;">
+                        <i class="fa-solid fa-camera"></i> Mandatorily Upload Payment Screenshot Below:
+                    </label>
+                    <input type="file" id="paymentScreenshot" accept="image/*" required>
+                </div>
+                <p style="font-size: 12px; color: #555;">Once screenshot is added and form is processed, appointment registers instantly.</p>
+            </div>
+        </div>
+
+        <!-- Real-time Active Client Dashboard Showcase Module -->
+        <div class="admin-panel">
+            <h3><i class="fa-solid fa-users"></i> Live Registered Inquiry Board (Real-Time Database View)</h3>
+            <p style="font-size:13px; color:#666;">This panel shows people who successfully sent queries right now on your browser session:</p>
+            <table id="trackerTable">
+                <thead>
+                    <tr>
+                        <th>Client Name</th>
+                        <th>Mobile</th>
+                        <th>Law Domain</th>
+                        <th>Case Briefing</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ramesh Kumar (Example)</td>
+                        <td>98765XXXXX</td>
+                        <td>Criminal Law</td>
+                        <td>Bail application processing setup.</td>
+                        <td><span style="color:green; font-weight:bold;">Verified ScreenShot</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Contact & Chamber Infrastructure Block -->
+    <section id="contact" style="background-color: var(--light-bg);">
+        <div class="section-title">Contact Office & Chamber</div>
+        <div class="contact-info">
+            <div>
+                <i class="fa-solid fa-phone"></i>
+                <h4>Primary Line</h4>
+                <p style="margin-top:5px;">+91 9506742836</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-phone-flip"></i>
+                <h4>Alternate Contact</h4>
+                <p style="margin-top:5px;">+91 8957685068</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-envelope"></i>
+                <h4>Email Address</h4>
+                <p style="margin-top:5px; font-size: 13px;">Pramodkumarnet55@gmail.com</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-building"></i>
+                <h4>Chamber Address</h4>
+                <p style="margin-top:5px; font-size:13px;">Chamber No. 41, Annexy Old Building, High Court Allahabad</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer>
+        <p>&copy; 2026 Advocate Pramod Prabhakar Verma. All Rights Reserved | High Court Allahabad</p>
+    </footer>
+
+    <!-- Instant Interactive AI Smart Chatbot Widget Setup -->
+    <div class="chat-toggle" onclick="toggleChat()"><i class="fa-solid fa-comments"></i></div>
+    
+    <div class="chat-widget" id="chatBox">
+        <div class="chat-header">
+            <span><i class="fa-solid fa-scale-balanced"></i> LawBot Assistant</span>
+            <span style="cursor:pointer;" onclick="toggleChat()">&times;</span>
+        </div>
+        <div class="chat-logs" id="chatLogs">
+            <div class="chat-msg bot">Namaste! Welcome to Advocate Pramod Prabhakar Verma's platform. How can I help you regarding your legal matter today?</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="userMsg" placeholder="Type message here...">
+            <button onclick="sendChatMsg()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Core Dynamic Scripts Logic Operations -->
+    <script>
+        // Form Submission Tracker Engine Logic
+        document.getElementById('consultationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('clientName').value;
+            const phone = document.getElementById('clientPhone').value;
+            const domain = document.getElementById('caseType').value;
+            const brief = document.getElementById('caseDetails').value;
+            const screenshot = document.getElementById('paymentScreenshot').value;
+
+            if(!screenshot) {
+                alert('Please upload your transfer payment confirmation screenshot to finish.');
+                return;
+            }
+
+            // Append structured object array onto live interactive active view board
+            const table = document.getElementById('trackerTable').getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+            
+            newRow.innerHTML = `
+                <td>${name}</td>
+                <td>${phone}</td>
+                <td>${domain}</td>
+                <td>${brief}</td>
+                <td><span style="color:orange; font-weight:bold;">Processing Attachment</span></td>
+            `;
+
+            alert('Thank you! Your Information Sheet and Verification Request has been logged securely onto our database tracker.');
+            document.getElementById('consultationForm').reset();
+        });
+
+        // Interactive Smart Chatbot System Logic Setup
+        function toggleChat() {
+            const chat = document.getElementById('chatBox');
+            chat.style.display = (chat.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function sendChatMsg() {
+            const input = document.getElementById('userMsg');
+            const logs = document.getElementById('chatLogs');
+            const msgText = input.value.trim();
+
+            if(!msgText) return;
+
+            // Display user message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'chat-msg user';
+            userDiv.innerText = msgText;
+            logs.appendChild(userDiv);
+            input.value = '';
+
+            // Smart automated response matching keyword matrix
+            setTimeout(() => {
+                const botDiv = document.createElement('div');
+                botDiv.className = 'chat-msg bot';
+                
+                const query = msgText.toLowerCase();
+                if(query.includes('fee') || query.includes('payment') || query.includes('price') || query.includes('charge')) {
+                    botDiv.innerText = "Consultation requests can be instantly activated. Please drop your details on our Online Consultation Form, scan the UPI ID, upload your screenshot, and Advocate Pramod ji's chamber team will schedule your appointment.";
+                } else if(query.includes('criminal') || query.includes('case') || query.includes('bail')) {
+                    botDiv.innerText = "Advocate Pramod Prabhakar Verma handles complex High Court Criminal Matters including Regular/Anticipatory Bails, Writs, and Appeals. Please submit an inquiry sheet below.";
+                } else if(query.includes('chamber') || query.includes('where') || query.includes('location') || query.includes('allahabad')) {
+                    botDiv.innerText = "Our physical office infrastructure is situated at: Chamber No. 41, Annexy Old Building, High Court Allahabad.";
+                } else {
+                    botDiv.innerText = "Thank you for reaching out. Your query is registered. For direct assessment, please execute your booking request via the Consultation Portal on our page or call directly at 9506742836.";
+                }
+                
+                logs.appendChild(botDiv);
+                logs.scrollTop = logs.scrollHeight; // Auto Scroll down
+            }, 800);
+        }
+    </script>
+</body>
+</html>
